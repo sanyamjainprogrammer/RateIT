@@ -560,7 +560,7 @@ Features will be implemented, tested, documented, and committed in stages.
 
 Development status is tracked below.
 
-- [x] Initial Next.js project setup.
+- [ ] Initial Next.js project setup.
 - [ ] Project documentation.
 - [ ] Environment configuration.
 - [ ] AI agent instructions.
