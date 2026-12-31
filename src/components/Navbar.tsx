@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Show, UserButton } from "@clerk/nextjs";
 
 const navigation = [
   { label: "Explore", href: "/explore" },
@@ -62,19 +63,34 @@ export default function Navbar() {
             </svg>
           </Link>
 
-          <Link
-            href="/sign-in"
-            className="rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:text-white"
-          >
-            Sign in
-          </Link>
+          {/* Signed-out users */}
+          <Show when="signed-out">
+            <Link
+              href="/sign-in"
+              className="rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:text-white"
+            >
+              Sign in
+            </Link>
 
-          <Link
-            href="/sign-up"
-            className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:bg-violet-500"
-          >
-            Get Started
-          </Link>
+            <Link
+              href="/sign-up"
+              className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition hover:bg-violet-500"
+            >
+              Get Started
+            </Link>
+          </Show>
+
+          {/* Signed-in users */}
+          <Show when="signed-in">
+            <Link
+              href="/dashboard"
+              className="rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:text-white"
+            >
+              Dashboard
+            </Link>
+
+            <UserButton />
+          </Show>
         </div>
 
         {/* Mobile Menu Button */}
@@ -138,23 +154,41 @@ export default function Navbar() {
               Search projects
             </Link>
 
-            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-white/[0.07] pt-4">
-              <Link
-                href="/sign-in"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl border border-white/10 px-4 py-3 text-center text-sm font-semibold text-zinc-300"
-              >
-                Sign in
-              </Link>
+            {/* Mobile signed-out users */}
+            <Show when="signed-out">
+              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-white/[0.07] pt-4">
+                <Link
+                  href="/sign-in"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl border border-white/10 px-4 py-3 text-center text-sm font-semibold text-zinc-300"
+                >
+                  Sign in
+                </Link>
 
-              <Link
-                href="/sign-up"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl bg-violet-600 px-4 py-3 text-center text-sm font-semibold text-white"
-              >
-                Get Started
-              </Link>
-            </div>
+                <Link
+                  href="/sign-up"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl bg-violet-600 px-4 py-3 text-center text-sm font-semibold text-white"
+                >
+                  Get Started
+                </Link>
+              </div>
+            </Show>
+
+            {/* Mobile signed-in users */}
+            <Show when="signed-in">
+              <div className="mt-3 flex items-center gap-4 border-t border-white/[0.07] pt-4">
+                <UserButton />
+
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-sm font-semibold text-zinc-300 hover:text-white"
+                >
+                  Dashboard
+                </Link>
+              </div>
+            </Show>
           </div>
         </div>
       )}
